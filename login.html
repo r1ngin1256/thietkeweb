@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Nhóm 5</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box-login { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 320px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .error { color: red; display: none; text-align: center; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="box-login">
+        <h2 style="text-align: center;">ĐĂNG NHẬP</h2>
+        <div id="msg" class="error">Sai tài khoản hoặc mật khẩu!</div>
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+        <button onclick="checkLogin()">VÀO TRANG CHỦ</button>
+    </div>
+    <script>
+        function checkLogin() {
+            var u = document.getElementById('user').value;
+            var p = document.getElementById('pass').value;
+            if (u === 'thanthituongduy' && p === '123') {
+                window.location.href = 'trangchu.html';
+            } else {
+                document.getElementById('msg').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

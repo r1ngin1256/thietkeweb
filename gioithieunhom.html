@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu - Sưu Tầm Tem</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS bố cục trang Giới Thiệu */
+        #content-intro {
+            max-width: 1000px;
+            margin: 60px auto;
+            background: var(--card-bg, #ffffff);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            /* Khung xuất hiện trước */
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .intro-image {
+            flex: 0 0 45%;
+            opacity: 0;
+            /* Ảnh xuất hiện sau khung một chút */
+            animation: fadeIn 1s ease forwards 0.3s;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+        }
+
+        .intro-image img:hover {
+            transform: scale(1.03) rotate(-1deg);
+        }
+
+        .intro-content {
+            flex: 1;
+        }
+
+        /* Hiệu ứng ánh sáng lướt qua tiêu đề */
+        .intro-content h2 {
+            margin-top: 0;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            line-height: 1.3;
+            
+            /* Tạo màu gradient và hiệu ứng lướt */
+            background: linear-gradient(to right, #0f172a 20%, #3b82f6 40%, #3b82f6 60%, #0f172a 80%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            
+            opacity: 0;
+            animation: textSlideUp 0.6s forwards 0.2s, shineText 3s linear infinite 0.8s;
+        }
+
+        /* Định dạng đoạn văn cơ bản */
+        .intro-content p {
+            color: var(--text-color, #334155);
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+            opacity: 0; /* Ẩn đi để chờ hiệu ứng */
+        }
+
+        .intro-content p.greeting {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--primary-color, #0f172a);
+        }
+
+        /* Khối thông tin thành viên */
+        .team-members {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed #cbd5e1;
+            opacity: 0;
+        }
+
+        .team-members h3 {
+            font-size: 18px;
+            color: var(--primary-color, #0f172a);
+            margin-bottom: 12px;
+        }
+
+        .team-members ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .team-members li {
+            font-size: 16px;
+            color: var(--text-color, #334155);
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .team-members li::before {
+            content: '•';
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        .team-members li strong {
+            color: var(--primary-color, #0f172a);
+        }
+
+        /* Hiệu ứng chữ trượt lên mượt mà */
+        .text-animate {
+            animation: textSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Keyframes cho các hiệu ứng */
+        @keyframes textSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shineText {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Đáp ứng màn hình nhỏ */
+        @media (max-width: 768px) {
+            #content-intro {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="menu-btn" onclick="window.location.href='trangchu.html'">TRANG CHỦ</button>
+            <button class="menu-btn" onclick="window.location.href='TinTucTem.html'">Tin Tức Tem</button>
+            <button class="menu-btn" onclick="window.location.href='temhiem.html'">Tem Hiếm</button>
+            <button class="menu-btn" onclick="window.location.href='temnoibat.html'">Tem Nổi Bật</button>
+            <button class="menu-btn" onclick="window.location.href='tulieulichsu.html'">Tư Liệu Lịch Sử</button>
+            <button class="menu-btn active" onclick="window.location.href='gioithieunhom.html'">Giới Thiệu</button>
+        </div>
+    </nav>
+
+    <div id="container">
+        <div id="content-intro">
+            <div class="intro-image">
+                <img src="images/image_e25247.jpg" alt="Ảnh tem Hai Bà Trưng">
+            </div>
+            <div class="intro-content">
+                <h2>Vì sao chúng em lại chọn Sưu Tầm Tem?</h2>
+                
+                <p class="greeting text-animate" style="animation-delay: 0.4s;">
+                    Dạ em chào Thầy và các bạn!
+                </p>
+                <p class="text-animate" style="animation-delay: 0.6s;">
+                    Đối với nhiều người, tem có thể chỉ là một mảnh giấy nhỏ xíu dùng để trả cước phí bưu điện. Nhưng đối với nhóm chúng em, mỗi con tem là một tác phẩm nghệ thuật thu nhỏ, một "chứng nhân" thầm lặng của lịch sử và thời đại.
+                </p>
+                <p class="text-animate" style="animation-delay: 0.8s;">
+                    Chúng em chọn đề tài <strong>"Sưu Tầm Tem"</strong> vì mong muốn được khám phá và lưu giữ những giá trị văn hóa, những cột mốc thời gian và hình ảnh con người được khắc họa tinh xảo qua từng thời kỳ. Qua trang web này, nhóm hy vọng có thể truyền tải niềm đam mê và giúp mọi người hiểu thêm về một thú vui tao nhã, mang đậm tính giáo dục và những câu chuyện lịch sử vượt thời gian.
+                </p>
+                <p class="text-animate" style="animation-delay: 1.0s;">
+                    Rất mong Thầy và các bạn cùng theo dõi, cũng như đóng góp ý kiến cho dự án của chúng em. Em xin chân thành cảm ơn!
+                </p>
+
+                <div class="team-members text-animate" style="animation-delay: 1.2s;">
+                    <h3>Thành viên thực hiện:</h3>
+                    <ul>
+                        <li><strong>Nguyễn Hữu Danh</strong> – MSSV: 231A300477</li>
+                        <li><strong>Võ Thị Thùy Trang</strong> – MSSV: 231A300518</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer">
+        <h2>Dự Án Sưu Tầm Tem</h2>
+        <p>© 2026 - Nơi lưu giữ những giá trị lịch sử</p>
+    </footer>
+</body>
+</html>
